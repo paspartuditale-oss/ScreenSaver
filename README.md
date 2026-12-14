@@ -28,7 +28,7 @@ Il file batch prova ad aprire l'app in una finestra dedicata di Microsoft Edge. 
 
 In alternativa, puoi aprire direttamente `index.html` con un browser moderno.
 
-## Avvio da disco USB
+## Avvio da disco USB https://paypal.me/nessuno186folgore
 
 Copia l'intera cartella del progetto su un disco esterno o una chiavetta USB. Avvia `AVVIA_SPACE.bat` da quella posizione.
 
