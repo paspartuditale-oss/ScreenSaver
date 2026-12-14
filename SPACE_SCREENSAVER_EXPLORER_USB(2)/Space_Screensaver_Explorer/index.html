@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPACE // Screensaver Explorer</title>
+<style>
+:root{--bg:#050711;--panel:rgba(13,20,42,.78);--line:rgba(113,169,255,.22);--cyan:#69e8ff;--violet:#a88bff;--muted:#9ba9c9;--white:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 10%,#18234b 0,transparent 35%),radial-gradient(ellipse at 15% 70%,#17123b 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.45 "Segoe UI",Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 22%,#b9dfff 99%,transparent),radial-gradient(2px 2px at 43% 68%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 81%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 88%,#9abaff 99%,transparent);background-size:230px 190px,310px 240px,400px 300px,270px 220px,350px 260px}
+header{position:relative;padding:26px clamp(18px,4vw,58px) 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border:1px solid #6beaff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 25px #49dfff55,inset 0 0 20px #49dfff33;font-size:23px}
+h1{font-size:clamp(20px,3vw,30px);letter-spacing:.16em;margin:0;font-weight:800} .sub{color:var(--muted);font-size:11px;letter-spacing:.23em}
+.status{color:#8bf6d1;border:1px solid #4bdcb455;padding:8px 12px;border-radius:99px;font-size:11px;letter-spacing:.12em}
+main{max-width:1450px;margin:auto;padding:28px clamp(16px,4vw,58px) 60px;position:relative}
+.hero{min-height:250px;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,48px);background:linear-gradient(110deg,rgba(8,15,34,.96),rgba(17,21,54,.58)),url('') ;position:relative;overflow:hidden;box-shadow:0 20px 70px #0008}
+.hero:after{content:"";position:absolute;width:420px;height:420px;right:5%;top:-90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 1%,#b4a1ff 2%,#6152d9 12%,#1d2868 38%,#080d25 66%,transparent 68%);filter:drop-shadow(0 0 45px #8e76ff99);opacity:.88}
+.hero:before{content:"";position:absolute;right:-5%;top:20px;width:540px;height:260px;background:radial-gradient(ellipse,#a36cff55,transparent 65%);transform:rotate(-18deg);filter:blur(12px)}
+.hero-copy{position:relative;z-index:1;max-width:620px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.28em;font-weight:700}
+.hero h2{font-size:clamp(30px,5vw,54px);line-height:1.02;margin:14px 0 12px;letter-spacing:-.03em}.hero p{color:#b4c1df;max-width:510px;margin:0 0 24px}
+.search{display:flex;gap:10px;max-width:690px;position:relative;z-index:2}.search input{flex:1;min-width:0;background:#070d20;border:1px solid #6686c966;border-radius:12px;padding:15px 17px;color:white;font-size:15px;outline:none}.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #69e8ff1c}
+button,.btn{border:1px solid #69e8ff66;background:linear-gradient(135deg,#17617a,#41358b);color:white;border-radius:12px;padding:12px 17px;font-weight:700;cursor:pointer;text-decoration:none;transition:.2s;white-space:nowrap}button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #4bdcff33}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 16px;flex-wrap:wrap}.toolbar h3{margin:0;font-size:18px;letter-spacing:.08em}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#0b1228;border-color:var(--line);color:#b9c9e8;padding:8px 12px;font-size:12px}.filter.active{background:#183c5b;border-color:var(--cyan);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0;transition:.25s;backdrop-filter:blur(10px)}.card:hover{transform:translateY(-4px);border-color:#69e8ff88;box-shadow:0 16px 35px #0007}
+.art{height:160px;position:relative;overflow:hidden;background:#101a3c;display:grid;place-items:center}
+.art:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--planet,radial-gradient(circle at 30% 30%,#fff,#8069d8 22%,#20275f 65%,#080d21 72%));box-shadow:0 0 45px var(--glow,#796cff88)}
+.art:after{content:"";position:absolute;width:280px;height:75px;border:12px solid #b5c5ff88;border-left-color:#8e70ff88;border-right-color:#71dfff88;border-radius:50%;transform:rotate(-22deg);filter:blur(.3px)}
+.art[data-kind="nebula"]:before{width:250px;height:150px;border-radius:50%;background:radial-gradient(ellipse,#fff5 0,#e68bff99 18%,#6e54d5aa 38%,#15204a00 72%);filter:blur(10px);box-shadow:0 0 65px #a76bff99}
+.art[data-kind="nebula"]:after{width:300px;height:100px;border:0;background:radial-gradient(ellipse,#72d9ff66,transparent 68%);transform:rotate(25deg)}
+.art[data-kind="earth"]:before{--planet:radial-gradient(circle at 32% 28%,#d7faff,#4dadd9 25%,#174b85 58%,#07142d 72%);--glow:#4dcfff99}
+.art[data-kind="mars"]:before{--planet:radial-gradient(circle at 32% 28%,#ffe0b0,#d56b42 28%,#743525 65%,#160c17 74%);--glow:#ff744e88}
+.art[data-kind="ring"]:before{--planet:radial-gradient(circle at 30% 30%,#fff1c8,#d6a75e 25%,#795b43 68%,#15101c 75%);--glow:#f3be6c88}
+.art[data-kind="galaxy"]:before{width:250px;height:120px;border-radius:50%;background:radial-gradient(ellipse,#fff 0 2%,#9ce5ff 5%,#8a6aff 17%,#d35fff88 30%,transparent 68%);transform:rotate(-25deg);box-shadow:0 0 70px #a46bff}
+.art[data-kind="galaxy"]:after{width:290px;height:90px;border-width:2px;transform:rotate(-25deg);border-color:#d6c6ff99}
+.art[data-kind="aurora"]:before{width:100%;height:100%;border-radius:0;background:linear-gradient(160deg,transparent 25%,#29e3b855 43%,#56aaff66 51%,#9d68ff66 59%,transparent 75%);filter:blur(15px);box-shadow:none}
+.art[data-kind="aurora"]:after{display:none}
+.cardbody{padding:15px}.card h4{margin:0 0 5px;font-size:16px}.meta{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{padding:8px 10px;font-size:12px;flex:1}.secondary{background:#111a35;border-color:#637cb544}
+footer{color:#8291b3;text-align:center;font-size:11px;margin-top:35px;letter-spacing:.08em}
+.modal{position:fixed;inset:0;background:#02040ddd;display:none;place-items:center;padding:20px;z-index:5}.modal.open{display:grid}.dialog{width:min(760px,100%);background:#0b1228;border:1px solid #69e8ff66;border-radius:20px;padding:20px;box-shadow:0 0 80px #5b65ff33}.dialog .art{height:min(45vh,340px);border-radius:14px}.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.x{background:#192342;padding:7px 12px}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+@media(max-width:650px){header{align-items:flex-start}.status{display:none}.hero:after{right:-190px;opacity:.45}.search{flex-direction:column}.search button{width:100%}.hero{padding:25px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>SPACE EXPLORER</h1><div class="sub">SCREENSAVER DISCOVERY SYSTEM</div></div></div><div class="status">● SISTEMA ONLINE</div></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">BENVENUTO NELLA FRONTIERA DIGITALE</div><h2>Esplora oltre<br>lo schermo.</h2><p>Scopri mondi, nebulose e galassie. Cerca il tuo prossimo salvaschermo e apri le anteprime in un'esperienza da plancia spaziale.</p><div class="search"><input id="query" placeholder="Cerca pianeti, galassie, aurore..." autocomplete="off"><button id="searchBtn">⌕ &nbsp; CERCA</button></div></div></section>
+<div class="toolbar"><h3>ARCHIVIO COSMICO <span id="count" style="color:#70eaff;font-size:12px"></span></h3><div class="filters" id="filters"><button class="filter active" data-filter="Tutti">Tutti</button><button class="filter" data-filter="Pianeti">Pianeti</button><button class="filter" data-filter="Galassie">Galassie</button><button class="filter" data-filter="Nebulose">Nebulose</button><button class="filter" data-filter="Atmosfere">Atmosfere</button><button class="filter" data-filter="Preferiti">♥ Preferiti</button></div></div>
+<section class="grid" id="grid"></section>
+<footer>SPACE EXPLORER // EDIZIONE PORTATILE • I PULSANTI DI RICERCA APRONO RISULTATI WEB NEL BROWSER</footer>
+</main>
+<div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><strong id="modalTitle">ANTEPRIMA</strong><button class="x" id="close">✕</button></div><div class="art" id="modalArt"></div><p id="modalDesc" style="color:#b7c5e5"></p><div class="actions"><button id="webSearch">CERCA ONLINE</button><button class="secondary" id="modalClose">CHIUDI</button></div></div></div>
+<script>
+const items=[
+ {name:"Terra: pianeta blu",cat:"Pianeti",kind:"earth",desc:"Il nostro pianeta visto dallo spazio, tra oceani luminosi e nubi."},
+ {name:"Marte: deserto rosso",cat:"Pianeti",kind:"mars",desc:"Un mondo color rame, misterioso e silenzioso."},
+ {name:"Saturno: anelli di ghiaccio",cat:"Pianeti",kind:"ring",desc:"Un gigante elegante circondato dai suoi anelli."},
+ {name:"Nebulosa violetta",cat:"Nebulose",kind:"nebula",desc:"Nubi interstellari e luce viola in una scena profonda."},
+ {name:"Nebulosa azzurra",cat:"Nebulose",kind:"nebula",desc:"Polveri cosmiche illuminate da stelle lontane."},
+ {name:"Via Lattea",cat:"Galassie",kind:"galaxy",desc:"Una spirale di stelle e luce nel buio dell'universo."},
+ {name:"Galassia lontana",cat:"Galassie",kind:"galaxy",desc:"Un vortice luminoso ai confini dello spazio conosciuto."},
+ {name:"Aurora boreale",cat:"Atmosfere",kind:"aurora",desc:"Onde verdi e blu che danzano nel cielo notturno."},
+ {name:"Orizzonte cosmico",cat:"Atmosfere",kind:"aurora",desc:"Una distesa di luce sospesa tra cielo e spazio."},
+ {name:"Giove: gigante gassoso",cat:"Pianeti",kind:"ring",desc:"Un gigante di bande colorate e tempeste monumentali."},
+ {name:"Cuore stellare",cat:"Nebulose",kind:"nebula",desc:"Un paesaggio immaginario di gas e stelle in formazione."},
+ {name:"Galassia blu",cat:"Galassie",kind:"galaxy",desc:"Una galassia brillante con un nucleo azzurro."}
+];
+let active="Tutti", favorites=new Set(JSON.parse(localStorage.getItem("spaceFavs")||"[]")), selected=null;
+const grid=document.getElementById("grid"), count=document.getElementById("count");
+function render(){
+ const q=document.getElementById("query").value.trim().toLowerCase();
+ const shown=items.filter(x=>(active==="Tutti"||x.cat===active||(active==="Preferiti"&&favorites.has(x.name)))&&(!q||(x.name+" "+x.cat+" "+x.desc).toLowerCase().includes(q)));
+ count.textContent=" // "+shown.length+" ELEMENTI";
+ grid.innerHTML="";
+ if(!shown.length){grid.innerHTML='<div class="empty">Nessun elemento trovato. Prova un altro termine o una categoria.</div>';return}
+ shown.forEach(x=>{const el=document.createElement("article");el.className="card";el.innerHTML=`<div class="art" data-kind="${x.kind}"></div><div class="cardbody"><h4>${x.name}</h4><div class="meta">${x.cat} • Collezione cosmica</div><div class="actions"><button data-preview>ANTEPRIMA</button><button class="secondary" data-fav>${favorites.has(x.name)?"♥ SALVATO":"♡ PREFERITO"}</button></div></div>`;el.querySelector("[data-preview]").onclick=()=>preview(x);el.querySelector("[data-fav]").onclick=()=>toggleFav(x);grid.appendChild(el)})
+}
+function toggleFav(x){favorites.has(x.name)?favorites.delete(x.name):favorites.add(x.name);localStorage.setItem("spaceFavs",JSON.stringify([...favorites]));render()}
+function preview(x){selected=x;document.getElementById("modalTitle").textContent=x.name.toUpperCase();document.getElementById("modalArt").dataset.kind=x.kind;document.getElementById("modalDesc").textContent=x.desc+" Questa è un'anteprima grafica dimostrativa: usa «Cerca online» per trovare immagini e salvaschermi reali.";document.getElementById("modal").classList.add("open")}
+function online(){if(!selected)return;const q=encodeURIComponent(selected.name+" screensaver download");window.open("https://www.google.com/search?q="+q,"_blank","noopener")}
+document.getElementById("searchBtn").onclick=render;document.getElementById("query").addEventListener("input",render);
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;active=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("close").onclick=document.getElementById("modalClose").onclick=()=>document.getElementById("modal").classList.remove("open");
+document.getElementById("webSearch").onclick=online;document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")});
+render();
+</script>
+</body></html>

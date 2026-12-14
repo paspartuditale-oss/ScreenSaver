@@ -1,0 +1,28 @@
+SPACE SCREENSAVER EXPLORER — PACCHETTO USB
+===========================================
+
+AVVIO RAPIDO
+1. Estrai tutta la cartella sul disco esterno USB.
+2. Apri la cartella Space_Screensaver_Explorer.
+3. Fai doppio clic su AVVIA_SPACE.bat.
+
+Il launcher prova ad aprire l'app in una finestra dedicata di Microsoft Edge.
+Se Edge non è disponibile, apre index.html con il browser predefinito.
+Non serve installare nulla e la cartella può essere spostata tra PC Windows.
+
+COSA INCLUDE
+- Interfaccia spaziale in italiano.
+- Ricerca e filtri per categoria.
+- Anteprime grafiche.
+- Preferiti (memorizzati nel browser del PC in uso).
+- Ricerca online per trovare screensaver reali.
+
+IMPORTANTE — FORMATO
+Questo pacchetto è una web-app portatile con launcher .BAT, non un eseguibile
+Windows nativo .EXE. In questo ambiente non posso compilare e verificare un
+.exe Windows autentico. Il launcher avvia la web-app senza installazione.
+
+Gli elementi mostrati nel catalogo sono anteprime dimostrative CSS, non file
+screensaver .SCR installabili. La funzione "Cerca online" apre una ricerca web.
+Scarica file .scr solo da fonti affidabili e controllali con Microsoft Defender
+prima di eseguirli. Il programma non modifica le impostazioni di Windows.
